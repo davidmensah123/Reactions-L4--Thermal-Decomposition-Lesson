@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry: Thermal Decomposition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0fdf4;
+            color: #166534;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #dcfce7;
+        }
+
+        .btn-action {
+            background-color: #16a34a;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.2s;
+            cursor: pointer;
+            text-align: center;
+            border: none;
+        }
+
+        .btn-action:hover {
+            background-color: #15803d;
+            transform: translateY(-2px);
+        }
+
+        .input-cloze {
+            border-bottom: 2px solid #86efac;
+            background: transparent;
+            outline: none;
+            text-align: center;
+            width: 140px;
+            font-weight: 700;
+            color: #14532d;
+        }
+
+        svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @keyframes bubble {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+        }
+        .bubble-anim { animation: bubble 1.5s infinite ease-in; }
+
+        @keyframes flame {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1) translateY(-2px); opacity: 1; }
+        }
+        .flame-anim { animation: flame 0.3s infinite; transform-origin: bottom; }
+
+        /* Wheel Styles */
+        #wheel-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+        }
+        #wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 8px solid #14532d;
+            transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1);
+            overflow: hidden;
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid #ef4444;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-5xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-extrabold text-green-900 mb-4 tracking-tighter uppercase">Thermal Decomposition</h1>
+            <div class="flex flex-wrap justify-center gap-4 text-sm font-bold uppercase tracking-widest text-green-600">
+                <span>Metal Carbonates</span> • <span>Metal Oxides</span> • <span>Carbon Dioxide</span> • <span>Limewater</span>
+            </div>
+        </header>
+
+        <!-- Learning Objectives -->
+        <div class="card border-l-8 border-green-600 bg-green-50">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">🎯 Learning Objectives</h2>
+            <ul class="list-disc list-inside space-y-2 text-green-800">
+                <li>Identify thermal decomposition reactions.</li>
+                <li>Describe the products of decomposition reactions.</li>
+                <li>Calculate mass changes based on the Law of Conservation of Mass.</li>
+            </ul>
+        </div>
+
+        <!-- Section 1: The Basics -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-green-900 mb-6">1. What is Thermal Decomposition?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                <div class="space-y-4">
+                    <p><strong>Thermal decomposition</strong> is a chemical reaction where a substance is <strong>broken down</strong> into simpler substances using <strong>heat</strong>.</p>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 font-mono text-sm">
+                        <p class="font-bold text-green-700">General Equation:</p>
+                        <p>Metal Carbonate &rarr; Metal Oxide + Carbon Dioxide</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-2xl border border-green-100">
+                        <h4 class="font-bold text-green-800 text-sm mb-4 uppercase">Task: Decomposition of Limestone</h4>
+                        <div class="text-sm leading-relaxed">
+                            When the calcium carbonate is 1. <input type="text" id="c-1" class="input-cloze" placeholder="???">, it 2. <input type="text" id="c-2" class="input-cloze" placeholder="???"> into 3. <input type="text" id="c-3" class="input-cloze" placeholder="???"> and 4. <input type="text" id="c-4" class="input-cloze" placeholder="???">. This reaction is termed as 5. <input type="text" id="c-5" class="input-cloze" placeholder="???"> 6. <input type="text" id="c-6" class="input-cloze" placeholder="???">.
+                        </div>
+                        <div class="mt-4 flex flex-wrap gap-2">
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Heated</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Breaks down</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Calcium oxide</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Carbon dioxide</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Thermal</span>
+                            <span class="text-[10px] bg-white px-2 py-1 rounded border">Decomposition</span>
+                        </div>
+                        <button onclick="checkCloze()" class="btn-action w-full mt-6 py-2 text-sm">Mark Task</button>
+                    </div>
+                </div>
+                <div class="bg-slate-900 p-8 rounded-3xl text-white relative overflow-hidden h-full flex flex-col justify-center shadow-xl">
+                    <h4 class="text-xs font-bold text-green-400 uppercase mb-4 text-center">Chemical Test for CO₂</h4>
+                    <p class="text-sm italic mb-4">"The carbon dioxide can be tested by passing it through <strong>limewater</strong>; if CO₂ is present, it turns <strong>cloudy/milky</strong>."</p>
+                    <div class="flex justify-center items-end h-32 gap-8">
+                        <div class="text-center">
+                            <div class="w-12 h-20 border-2 border-slate-400 rounded-b-xl relative bg-blue-100/10">
+                                <div class="absolute bottom-0 w-full h-1/2 bg-blue-200/50"></div>
+                            </div>
+                            <p class="text-[10px] mt-2">Clear Limewater</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-20 border-2 border-slate-400 rounded-b-xl relative bg-slate-100/10">
+                                <div class="absolute bottom-0 w-full h-1/2 bg-white/80"></div>
+                                <circle cx="50%" cy="60%" r="2" class="bubble-anim absolute left-2"></circle>
+                                <circle cx="50%" cy="70%" r="2" class="bubble-anim absolute right-3" style="animation-delay: 0.5s"></circle>
+                            </div>
+                            <p class="text-[10px] mt-2">Cloudy Limewater</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Virtual Lab Simulation -->
+        <section class="card border-t-8 border-green-600">
+            <h2 class="text-3xl font-bold text-green-900 mb-6">2. Virtual Lab: Copper Carbonate</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-slate-100 p-6 rounded-3xl border relative h-[400px] flex flex-col items-center justify-center shadow-inner overflow-hidden">
+                    <svg viewBox="0 0 200 150" class="w-full h-full">
+                        <!-- Bunsen Burner -->
+                        <rect x="40" y="120" width="10" height="20" fill="#475569" />
+                        <path id="flame" class="flame-anim" d="M45 120 Q55 100 45 85 Q35 100 45 120" fill="#fb923c" opacity="0" />
+                        
+                        <!-- Test Tube 1 (Heating) -->
+                        <g transform="rotate(-30 60 80)">
+                            <path d="M40 30 L40 100 A10 10 0 0 0 60 100 L60 30" fill="none" stroke="#64748b" stroke-width="2"/>
+                            <path id="powder" d="M42 80 L42 100 A8 8 0 0 0 58 100 L58 80 Z" fill="#22c55e" /> <!-- Green Powder -->
+                        </g>
+
+                        <!-- Delivery Tube -->
+                        <path d="M65 55 L130 55 L130 90" fill="none" stroke="#94a3b8" stroke-width="3" />
+
+                        <!-- Test Tube 2 (Limewater) -->
+                        <path d="M120 80 L120 120 A10 10 0 0 0 140 120 L140 80" fill="none" stroke="#64748b" stroke-width="2"/>
+                        <path id="limewater-liquid" d="M122 100 L122 120 A8 8 0 0 0 138 120 L138 100 Z" fill="#bae6fd" opacity="0.6"/>
+                        
+                        <!-- Bubbles Group -->
+                        <g id="bubble-group" opacity="0">
+                            <circle cx="130" cy="115" r="1.5" fill="white" class="bubble-anim" />
+                            <circle cx="132" cy="110" r="1" fill="white" class="bubble-anim" style="animation-delay: 0.3s" />
+                            <circle cx="128" cy="105" r="1.2" fill="white" class="bubble-anim" style="animation-delay: 0.7s" />
+                        </g>
+
+                        <text x="10" y="15" font-size="6" font-weight="bold" fill="#166534">COPPER CARBONATE (GREEN)</text>
+                        <text x="145" y="115" font-size="6" font-weight="bold" fill="#166534">LIMEWATER</text>
+                    </svg>
+
+                    <div class="absolute bottom-4 flex gap-4">
+                        <button onclick="startHeating()" id="btn-heat" class="btn-action bg-orange-600 hover:bg-orange-700">Heat Sample</button>
+                        <button onclick="resetLab()" class="btn-action bg-slate-500 hover:bg-slate-600">Reset Lab</button>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="p-6 bg-green-900 text-white rounded-2xl shadow-lg">
+                        <h4 class="font-bold text-green-300 text-xs mb-3 uppercase tracking-widest">Observations</h4>
+                        <p class="text-sm leading-relaxed mb-4">When <strong>Copper Carbonate</strong> (green) is heated, it breaks down into <strong>Copper Oxide</strong> (black) and releases CO₂ gas.</p>
+                        <div class="p-3 bg-white/10 rounded border border-white/20 font-mono text-[11px]">
+                            CuCO₃ (s) &rarr; CuO (s) + CO₂ (g)
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-white border border-green-200 rounded-2xl shadow-sm">
+                        <h4 class="font-bold text-green-800 text-xs mb-4 uppercase tracking-widest">Math Challenge: Conservation of Mass</h4>
+                        <p class="text-xs text-slate-600 mb-4">If heating <strong>123.5g</strong> of copper carbonate produces <strong>79.5g</strong> of copper oxide, what mass of carbon dioxide was given off?</p>
+                        <div class="flex items-center gap-3">
+                            <input type="number" id="mass-input" class="w-24 p-2 border rounded font-bold text-green-900" placeholder="? g">
+                            <button onclick="checkMass()" class="bg-green-600 text-white text-[10px] font-bold px-4 py-2 rounded-lg hover:bg-green-700">Check Answer</button>
+                        </div>
+                        <p id="mass-fb" class="text-[10px] mt-2 font-bold h-4"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Investigation Analysis -->
+        <section class="card">
+            <h2 class="text-3xl font-bold text-green-900 mb-6">3. Stability Investigation</h2>
+            <p class="text-sm text-slate-600 mb-8 leading-relaxed">
+                A student measured how long it took for limewater to turn cloudy when heating different metal carbonates. 
+                <strong>The longer it takes to decompose, the more stable the carbonate is.</strong>
+            </p>
+
+            <div class="overflow-x-auto rounded-2xl border border-green-100 mb-8 shadow-sm">
+                <table class="w-full text-center border-collapse">
+                    <thead>
+                        <tr class="bg-green-600 text-white text-xs uppercase font-bold">
+                            <th class="p-4 border">Metal Carbonate</th>
+                            <th class="p-4 border">Trial 1 (min)</th>
+                            <th class="p-4 border">Trial 2 (min)</th>
+                            <th class="p-4 border">Trial 3 (min)</th>
+                            <th class="p-4 border bg-green-700">Average (min)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr>
+                            <td class="p-3 border font-bold">Copper Carbonate</td>
+                            <td class="p-3 border">0.50</td>
+                            <td class="p-3 border">0.40</td>
+                            <td class="p-3 border">0.45</td>
+                            <td class="p-3 border bg-green-50"><input type="number" id="avg-1" step="0.01" class="w-20 text-center border rounded" placeholder="?"></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border font-bold">Zinc Carbonate</td>
+                            <td class="p-3 border">2.50</td>
+                            <td class="p-3 border">2.60</td>
+                            <td class="p-3 border">2.40</td>
+                            <td class="p-3 border bg-green-50"><input type="number" id="avg-2" step="0.01" class="w-20 text-center border rounded" placeholder="?"></td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 border font-bold">Lead Carbonate</td>
+                            <td class="p-3 border">1.40</td>
+                            <td class="p-3 border">1.20</td>
+                            <td class="p-3 border">1.30</td>
+                            <td class="p-3 border bg-green-50"><input type="number" id="avg-3" step="0.01" class="w-20 text-center border rounded" placeholder="?"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div class="bg-slate-50 p-6 rounded-2xl border">
+                    <h4 class="font-bold text-green-900 text-xs mb-6 uppercase text-center">Stability Comparison Chart</h4>
+                    <svg viewBox="0 0 100 60" class="w-full">
+                        <!-- Y-Axis -->
+                        <line x1="15" y1="5" x2="15" y2="50" stroke="#1e293b" stroke-width="0.5"/>
+                        <text x="5" y="30" font-size="3" transform="rotate(-90 5 30)" text-anchor="middle">Average Time (min)</text>
+                        <!-- X-Axis -->
+                        <line x1="15" y1="50" x2="95" y2="50" stroke="#1e293b" stroke-width="0.5"/>
+                        <!-- Bars -->
+                        <rect id="bar-1" x="25" y="50" width="10" height="0" fill="#ef4444" style="transition: height 1s ease-out" />
+                        <rect id="bar-2" x="50" y="50" width="10" height="0" fill="#eab308" style="transition: height 1s ease-out" />
+                        <rect id="bar-3" x="75" y="50" width="10" height="0" fill="#22c55e" style="transition: height 1s ease-out" />
+                        <!-- Labels -->
+                        <text x="30" y="55" font-size="2" text-anchor="middle">Copper</text>
+                        <text x="55" y="55" font-size="2" text-anchor="middle">Zinc</text>
+                        <text x="80" y="55" font-size="2" text-anchor="middle">Lead</text>
+                    </svg>
+                </div>
+                <div class="space-y-4">
+                    <button onclick="calculateInvestigation()" class="btn-action w-full">Process & Mark Investigation</button>
+                    
+                    <div id="invest-fb" class="p-4 bg-green-50 rounded-xl border border-green-100 hidden">
+                        <p class="text-xs font-bold text-green-900 mb-2">Scientific Conclusion:</p>
+                        <p id="invest-text" class="text-xs text-green-700"></p>
+                    </div>
+                    
+                    <!-- Interactive Variables Task -->
+                    <div class="p-4 bg-slate-900 text-white rounded-xl">
+                        <p class="text-[10px] font-bold text-green-400 uppercase mb-4 text-center tracking-widest">Variable Identification Task</p>
+                        <div class="space-y-3">
+                            <div class="space-y-1">
+                                <p class="text-[9px] font-bold text-green-300 uppercase">Independent Variable:</p>
+                                <input type="text" id="v-indep" class="w-full bg-slate-800 text-[10px] p-2 rounded border border-slate-700 outline-none text-white transition-all" placeholder="What did we change?">
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-[9px] font-bold text-green-300 uppercase">Dependent Variable:</p>
+                                <input type="text" id="v-dep" class="w-full bg-slate-800 text-[10px] p-2 rounded border border-slate-700 outline-none text-white transition-all" placeholder="What did we measure?">
+                            </div>
+                            <div class="space-y-1">
+                                <p class="text-[9px] font-bold text-green-300 uppercase">Control Variables:</p>
+                                <input type="text" id="v-ctrl" class="w-full bg-slate-800 text-[10px] p-2 rounded border border-slate-700 outline-none text-white transition-all" placeholder="What did we keep the same?">
+                            </div>
+                        </div>
+                        <div id="v-feedback" class="mt-4 text-[10px] font-bold text-center h-4"></div>
+                    </div>
+
+                    <!-- Suggested Answers Reference -->
+                    <div id="suggested-answers-box" class="hidden p-4 bg-white border border-green-100 rounded-xl shadow-sm">
+                        <p class="text-[10px] font-bold text-green-800 uppercase mb-2">Model Answers for Review:</p>
+                        <ul class="text-[10px] text-slate-600 space-y-2 leading-tight">
+                            <li><span class="font-bold text-green-700">Indep:</span> Type of Metal Carbonate.</li>
+                            <li><span class="font-bold text-green-700">Dep:</span> Average time taken for limewater to turn cloudy.</li>
+                            <li><span class="font-bold text-green-700">Control:</span> Mass of metal carbonate powder and volume of limewater.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Plenary Game -->
+        <section class="card bg-green-900 text-white">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-extrabold text-green-300 uppercase tracking-tighter">Wheel of Fortune Plenary</h2>
+                <p class="text-sm text-green-100">Spin the wheel to test your knowledge!</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-around gap-10">
+                <div id="wheel-container">
+                    <div class="wheel-pointer"></div>
+                    <div id="wheel">
+                        <!-- SVG for wheel segments -->
+                        <svg viewBox="0 0 100 100">
+                            <path d="M50 50 L50 0 A50 50 0 0 1 100 50 Z" fill="#15803d" />
+                            <path d="M50 50 L100 50 A50 50 0 0 1 50 100 Z" fill="#16a34a" />
+                            <path d="M50 50 L50 100 A50 50 0 0 1 0 50 Z" fill="#22c55e" />
+                            <path d="M50 50 L0 50 A50 50 0 0 1 50 0 Z" fill="#4ade80" />
+                            
+                            <text x="75" y="30" transform="rotate(45 75 30)" font-size="10" fill="white" font-weight="bold">1</text>
+                            <text x="75" y="75" transform="rotate(135 75 75)" font-size="10" fill="white" font-weight="bold">2</text>
+                            <text x="25" y="75" transform="rotate(225 25 75)" font-size="10" fill="white" font-weight="bold">3</text>
+                            <text x="25" y="30" transform="rotate(315 25 30)" font-size="10" fill="white" font-weight="bold">4</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="flex-1 w-full max-w-md">
+                    <button onclick="spinWheel()" id="btn-spin" class="btn-action bg-yellow-500 hover:bg-yellow-600 text-green-950 text-xl font-bold w-full py-4 mb-6 shadow-xl">SPIN THE WHEEL!</button>
+                    <div id="question-box" class="bg-white/10 p-6 rounded-2xl border border-white/20 min-h-[120px] flex flex-col justify-center text-center">
+                        <p id="question-text" class="text-lg font-bold italic">Click Spin to get a question...</p>
+                        <div id="answer-reveal" class="mt-4 pt-4 border-t border-white/20 hidden">
+                            <p id="answer-text" class="text-sm text-yellow-300 font-bold uppercase"></p>
+                        </div>
+                        <button onclick="revealAnswer()" id="btn-reveal" class="mt-4 text-xs underline text-green-300 hidden">Reveal Answer</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="py-12 bg-green-100 text-center text-green-400 text-xs uppercase tracking-widest border-t border-green-200 mt-10">
+        <p>© 2026 Science Mastery Series • Thermal Decomposition Module</p>
+    </footer>
+
+    <script>
+        // Section 1: Cloze Marking
+        function checkCloze() {
+            const answers = ['heated', 'breaks down', 'calcium oxide', 'carbon dioxide', 'thermal', 'decomposition'];
+            let correctCount = 0;
+            for(let i=1; i<=6; i++) {
+                const el = document.getElementById('c-' + i);
+                if(el.value.trim().toLowerCase() === answers[i-1]) {
+                    el.style.color = "#16a34a";
+                    correctCount++;
+                } else {
+                    el.style.color = "#ef4444";
+                }
+            }
+        }
+
+        // Section 2: Virtual Lab logic
+        let heatTimer;
+        function startHeating() {
+            const flame = document.getElementById('flame');
+            const powder = document.getElementById('powder');
+            const limewater = document.getElementById('limewater-liquid');
+            const bubbles = document.getElementById('bubble-group');
+            const btn = document.getElementById('btn-heat');
+
+            btn.disabled = true;
+            flame.style.opacity = "1";
+            
+            heatTimer = setTimeout(() => {
+                powder.style.transition = "fill 3s";
+                powder.style.fill = "#1e293b"; // Black (Copper Oxide)
+                bubbles.style.opacity = "1";
+                
+                setTimeout(() => {
+                    limewater.style.transition = "fill 2s";
+                    limewater.style.fill = "#ffffff"; // Cloudy
+                    limewater.style.opacity = "0.9";
+                }, 1000);
+            }, 1000);
+        }
+
+        function resetLab() {
+            clearTimeout(heatTimer);
+            document.getElementById('btn-heat').disabled = false;
+            document.getElementById('flame').style.opacity = "0";
+            document.getElementById('powder').style.transition = "none";
+            document.getElementById('powder').style.fill = "#22c55e";
+            document.getElementById('limewater-liquid').style.transition = "none";
+            document.getElementById('limewater-liquid').style.fill = "#bae6fd";
+            document.getElementById('limewater-liquid').style.opacity = "0.6";
+            document.getElementById('bubble-group').style.opacity = "0";
+        }
+
+        function checkMass() {
+            const val = document.getElementById('mass-input').value;
+            const fb = document.getElementById('mass-fb');
+            if(val == 44) {
+                fb.innerText = "✓ Correct! 123.5 - 79.5 = 44g";
+                fb.className = "text-[10px] mt-2 font-bold h-4 text-green-600";
+            } else {
+                fb.innerText = "✗ Try again. Remember: Mass is conserved.";
+                fb.className = "text-[10px] mt-2 font-bold h-4 text-red-500";
+            }
+        }
+
+        // Section 3: Data Table / Chart & Variables
+        function calculateInvestigation() {
+            const v1 = parseFloat(document.getElementById('avg-1').value);
+            const v2 = parseFloat(document.getElementById('avg-2').value);
+            const v3 = parseFloat(document.getElementById('avg-3').value);
+            
+            const bars = [
+                {id: 'bar-1', val: v1, ans: 0.45},
+                {id: 'bar-2', val: v2, ans: 2.5},
+                {id: 'bar-3', val: v3, ans: 1.3}
+            ];
+
+            let tableCorrect = true;
+            bars.forEach(bar => {
+                const el = document.getElementById(bar.id);
+                if(bar.val === bar.ans) {
+                    el.setAttribute('height', (bar.val * 15).toString());
+                    el.setAttribute('y', (50 - (bar.val * 15)).toString());
+                } else {
+                    tableCorrect = false;
+                }
+            });
+
+            if(tableCorrect) {
+                document.getElementById('invest-fb').classList.remove('hidden');
+                document.getElementById('invest-text').innerText = "The most stable carbonate is ZINC carbonate because it took the longest time (2.5 mins) to break down, thus turning the limewater cloudy last.";
+            }
+
+            // Variables Marking
+            const iField = document.getElementById('v-indep');
+            const dField = document.getElementById('v-dep');
+            const cField = document.getElementById('v-ctrl');
+            const vFb = document.getElementById('v-feedback');
+            const suggestBox = document.getElementById('suggested-answers-box');
+
+            const indepCorrect = iField.value.toLowerCase().includes('carbonate') || iField.value.toLowerCase().includes('metal');
+            const depCorrect = dField.value.toLowerCase().includes('time') || dField.value.toLowerCase().includes('minutes');
+            const ctrlCorrect = cField.value.toLowerCase().includes('mass') || cField.value.toLowerCase().includes('volume') || cField.value.toLowerCase().includes('amount');
+
+            iField.style.borderColor = indepCorrect ? "#10b981" : "#ef4444";
+            dField.style.borderColor = depCorrect ? "#10b981" : "#ef4444";
+            cField.style.borderColor = ctrlCorrect ? "#10b981" : "#ef4444";
+
+            if(indepCorrect && depCorrect && ctrlCorrect) {
+                vFb.innerText = "✓ Variables perfectly identified!";
+                vFb.className = "mt-4 text-[10px] font-bold text-center h-4 text-green-400";
+            } else {
+                vFb.innerText = "Check your highlighted answers.";
+                vFb.className = "mt-4 text-[10px] font-bold text-center h-4 text-red-400";
+            }
+            
+            suggestBox.classList.remove('hidden');
+        }
+
+        // Section 4: Wheel Plenary
+        const questions = [
+            { q: "What is thermal decomposition?", a: "Breaking down a substance using heat." },
+            { q: "What is produced when a metal carbonate is decomposed?", a: "A metal oxide and carbon dioxide." },
+            { q: "What is the test for carbon dioxide?", a: "Bubbling through limewater (turns cloudy)." },
+            { q: "What is the color of Copper Oxide?", a: "Black powder." },
+            { q: "What is the color of Copper Carbonate?", a: "Green powder." },
+            { q: "Which is more stable: Zinc or Copper Carbonate?", a: "Zinc Carbonate (takes longer to break down)." }
+        ];
+
+        let currentQuestionIdx = -1;
+
+        function spinWheel() {
+            const wheel = document.getElementById('wheel');
+            const qText = document.getElementById('question-text');
+            const aReveal = document.getElementById('answer-reveal');
+            const btnReveal = document.getElementById('btn-reveal');
+            
+            aReveal.classList.add('hidden');
+            btnReveal.classList.add('hidden');
+            qText.innerText = "Spinning...";
+
+            const randomDegree = Math.floor(Math.random() * 360) + 1440;
+            wheel.style.transform = `rotate(${randomDegree}deg)`;
+
+            setTimeout(() => {
+                currentQuestionIdx = Math.floor(Math.random() * questions.length);
+                qText.innerText = questions[currentQuestionIdx].q;
+                btnReveal.classList.remove('hidden');
+            }, 4000);
+        }
+
+        function revealAnswer() {
+            const aText = document.getElementById('answer-text');
+            const aReveal = document.getElementById('answer-reveal');
+            aText.innerText = questions[currentQuestionIdx].a;
+            aReveal.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
